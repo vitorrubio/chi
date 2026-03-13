@@ -1,0 +1,25 @@
+services:
+  chi:
+    build:
+      context: .
+      args:
+        ALLOWED_PROJECT_ROOTS: "/mnt/projects/chi"
+    env_file:
+      - .env
+    environment:
+      - TELEGRAM_BOT_TOKEN=${TELEGRAM_BOT_TOKEN}
+      - ALLOWED_USER_IDS=${ALLOWED_USER_IDS}
+      - REQUIRE_PASSPHRASE=${REQUIRE_PASSPHRASE}
+      - BOT_PASSPHRASE=${BOT_PASSPHRASE}
+      - ALLOWED_PROJECT_ROOTS=${ALLOWED_PROJECT_ROOTS:-/mnt/projects/chi}
+      - CONFIRM_TTL_SECONDS=${CONFIRM_TTL_SECONDS:-60}
+      - APPROVAL_STORE_PATH=${APPROVAL_STORE_PATH:-/app/data/approvals.json}
+      - DIRMAP_DEPTH=${DIRMAP_DEPTH:-0}
+      - DIRMAP_OUTPUT=${DIRMAP_OUTPUT:-/app/docs/allowed-roots-map.md}
+      - SPAWN_AGENTS=${SPAWN_AGENTS:-claude,codex,gemini,groq,opencode,manus}
+    volumes:
+      - /home/${USER}/chi:/mnt/projects/chi
+      - ./logs:/app/logs
+      - ./data:/app/data
+      - ./docs:/app/docs
+    restart: unless-stopped
