@@ -33,5 +33,4 @@
 
 ## Sensitive data handling note
 
-- Token reference (masked): `8760014804:AAEQ_...uitY`
 - Do not commit real secrets in repository files.

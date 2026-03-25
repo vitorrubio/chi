@@ -1,16 +1,42 @@
-bin/
-obj/
-.vs/
-.vscode/
-.idea/
+# Build outputs
+[Bb]in/
+[Oo]bj/
+out/
+artifacts/
 
+# User and IDE files
+.vs/
+.vscode/*
+!.vscode/extensions.json
+.idea/
+*.suo
+*.user
+*.userosscache
+*.sln.docstates
+*.rsuser
+
+# Test outputs
+TestResults/
+*.trx
+*.coverage
+*.coveragexml
+coverage/
+
+# C# and NuGet
+*.ncrunch*
+packages/
+*.snupkg
+*.nupkg
+project.lock.json
+project.fragment.lock.json
+
+# Environment and runtime data
 .env
 logs/
 *.log
 data/state.json
 data/approvals.json
 
-*.user
-*.suo
-*.ncrunch*
-TestResults/
+# OS files
+.DS_Store
+Thumbs.db

@@ -1,110 +1,85 @@
 # CHI
 
-## Project Overview And Goal
-CHI is a private Telegram AI assistant designed for secure software operations inside explicitly allowed project directories. The solution follows a layered architecture (Domain, Application, Infrastructure, Host) and is container-first for WSL/Linux, with Windows console execution for local testing.
+![CHI Mascot](assets/chi.png)
 
-Primary goals:
-- Chat-first Telegram assistant behavior for non-slash messages.
-- Strict user allowlist and passphrase enforcement.
-- Approval-gated state-changing actions with persistent remembered approvals.
-- Safe sandbox path checks against allowed roots.
-- Startup generation of a Markdown directory map from mounted allowed roots.
-- Subagent execution model prepared for `claude`, `codex`, `gemini`, `groq`, `opencode`, and `manus`.
+## Name, Overview, And Project Goal
+CHI is a private, containerized Telegram AI assistant focused on secure project automation for a single authorized user.
 
-Bot identity defaults:
-- Name: `CHI`
-- Avatar source: [assets/chi.png](E:\source\repos\_github\chi\assets\chi.png)
+Key goals:
+- chat-first assistant behavior for normal (non-slash) messages;
+- strict allowlist + passphrase enforcement;
+- sandboxed file/process actions restricted to configured roots;
+- approval-gated state-changing operations with confirmation tokens;
+- startup generation of a directory map from allowed mounted roots.
 
-## Local Setup, Build, Run, And Debug Commands
+Architecture:
+- `Domain`
+- `Application`
+- `Infrastructure`
+- `Host`
+- `UnitTests`
+
+## Clone, Configure, Run, And Debug Locally
 
 Prerequisites:
-- Docker engine on WSL2.
-- `.NET SDK 10` for native local run (current workspace may still have older SDK).
-- Telegram bot token from BotFather.
-- Your Telegram numeric user id.
+- Docker on WSL2
+- Telegram bot token (`@BotFather`)
+- Telegram numeric user id (`@userinfobot`)
+- Optional local SDK: `.NET 10`
 
-Telegram setup:
-1. Open Telegram and chat with `@BotFather`.
-2. Run `/newbot`, choose display name `CHI`, and pick a username ending with `bot`.
-3. Save the generated token.
-4. Optional avatar: send `/setuserpic`, choose your bot, upload [assets/chi.png](E:\source\repos\_github\chi\assets\chi.png).
-5. Open `@userinfobot` and send a message to get your numeric Telegram user id.
+Clone:
+```bash
+git clone https://github.com/<your-org>/chi.git
+cd chi
+```
 
-Environment setup:
-1. Copy `.env_copy-me` to `.env`.
-2. Fill at least:
-   - `TELEGRAM_BOT_TOKEN`
-   - `ALLOWED_USER_IDS`
-   - `BOT_PASSPHRASE`
-   - `ALLOWED_PROJECT_ROOTS`
-3. Never commit `.env`.
+Create `.env` from template:
+```bash
+cp .env_copy-me .env
+```
 
-Important:
-- If a token is ever exposed in chat/logs, rotate immediately in BotFather (`/revoke` then `/token`).
+Edit `.env` (example):
+```dotenv
+TELEGRAM_BOT_TOKEN=1234567890:your_real_token_here
+ALLOWED_USER_IDS=8110348439
+REQUIRE_PASSPHRASE=true
+BOT_PASSPHRASE=123456
+ALLOWED_PROJECT_ROOTS=/mnt/projects/chi
+```
 
-Build and run with Docker Compose:
+Run with Docker Compose:
 ```bash
 docker compose build
 docker compose up -d
 docker compose logs -f chi
 ```
 
-Native run for local debugging:
+Native debug run:
 ```bash
 dotnet restore Chi.sln
 dotnet run --project src/Vlr.Assistant.Host/Vlr.Assistant.Host.csproj
 ```
 
-Tests:
+Run tests:
 ```bash
-dotnet test Chi.sln
+dotnet test Chi.sln -v minimal
 ```
 
-Key generated/runtime files:
-- `.env_copy-me`: configuration template
-- `appsettings.example.json`: non-secret settings reference
-- `docs/allowed-roots-map.md`: generated startup directory map
-- `data/approvals.json`: persisted remembered approvals
-- `data/tasks.json`: task runner config placeholder
-
-Security model summary:
-- User allowlist by Telegram numeric id.
-- Optional required passphrase.
-- Sandbox restriction to `ALLOWED_PROJECT_ROOTS`.
-- No generic arbitrary shell command endpoint.
-- Approval + confirmation token for state-changing actions.
-- Persistent approval grants by user/action.
+Important files:
+- `.env` contains secrets and must stay local only.
+- `.env_copy-me` mirrors `.env` with obfuscated secrets.
+- `docs/allowed-roots-map.md` is generated at startup.
+- `data/approvals.json` stores remembered approvals.
 
 ## Changelog (Descending)
-
 ### 2026-03-13
-- Installed and validated local `.NET SDK 10.0.201` for development/testing.
-- Added Telegram long polling integration with secure command dispatch.
-- Implemented command handlers:
-  - `/help`
-  - `/status`
-  - `/confirm <token>`
-  - `/spawn <agent> --prompt "<text>" [--mode ...]`
+- Added Telegram polling command flow for `/help`, `/status`, `/confirm`, and `/spawn`.
 - Added command-level passphrase support via `--pin`.
-- Added unit tests for `CommandDispatcher` command flow and approval confirmation path.
+- Validated tests with `.NET SDK 10.0.201`.
+- Improved repository hygiene with expanded `.gitignore` and `.editorconfig`.
+- Updated setup documentation with mascot illustration and runnable examples.
 
 ### 2026-03-12
-- Bootstrapped layered .NET solution (`Domain`, `Application`, `Infrastructure`, `Host`, `UnitTests`).
-- Added base policies and validation logic:
-  - authorization (allowlist + passphrase),
-  - sandbox path restriction,
-  - approval workflow with confirmation tokens and persistent grants,
-  - tool proposal JSON parsing/whitelisting,
-  - subagent spawn validation,
-  - subagent turn-based input routing.
-- Added infrastructure components:
-  - JSON approval repository,
-  - startup directory map generator.
-- Added required delivery artifacts:
-  - `.gitignore`,
-  - `.env_copy-me`,
-  - `appsettings.example.json`,
-  - `Dockerfile`,
-  - `docker-compose.yml`,
-  - `data/tasks.json`.
-- Added unit tests covering required policy/session/parser scenarios.
+- Bootstrapped the layered .NET 10 solution and initial secure policies.
+- Added approval persistence, sandbox checks, tool validation, and subagent session routing.
+- Added Docker, compose, env templates, and base unit test suite.
