@@ -1,0 +1,20 @@
+<Project Sdk="Microsoft.NET.Sdk.Worker">
+
+  <PropertyGroup>
+    <TargetFramework>net10.0</TargetFramework>
+    <Nullable>enable</Nullable>
+    <ImplicitUsings>enable</ImplicitUsings>
+    <LangVersion>latest</LangVersion>
+    <UserSecretsId>dotnet-Vlr.Assistant.Host-d48f5a80-6d95-4c39-a6b0-843e898605b8</UserSecretsId>
+  </PropertyGroup>
+
+  <ItemGroup>
+    <PackageReference Include="Microsoft.Extensions.Hosting" Version="10.0.0" />
+    <PackageReference Include="Microsoft.Extensions.Http" Version="10.0.0" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <ProjectReference Include="..\Vlr.Assistant.Application\Vlr.Assistant.Application.csproj" />
+    <ProjectReference Include="..\Vlr.Assistant.Infrastructure\Vlr.Assistant.Infrastructure.csproj" />
+  </ItemGroup>
+</Project>
